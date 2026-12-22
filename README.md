@@ -8,16 +8,16 @@ Supports both:
 
 ## Installation
 
-Install in editable mode into LightRAG's Python environment:
+Run these commands from the repository root with LightRAG’s Python environment active. For a uv tool installation, activate it with `source "$(uv tool dir)/lightrag-hku/bin/activate"`.
 
 ```bash
-uv pip install --python /home/b08x/.local/share/uv/tools/lightrag-hku/bin/python -e /home/b08x/LLMOS/lightrag-marker-parser
+uv pip install -e .
 ```
 
 For development/testing (includes `pytest`):
 
 ```bash
-uv pip install --python /home/b08x/.local/share/uv/tools/lightrag-hku/bin/python -e "/home/b08x/LLMOS/lightrag-marker-parser[dev]"
+uv pip install -e ".[dev]"
 ```
 
 ## Running Local `marker_server`
@@ -27,6 +27,8 @@ Start `marker_server` on `127.0.0.1:8001`:
 ```bash
 ./scripts/run-marker-server.sh
 ```
+
+The launcher finds `marker_server` on `PATH`. Set `MARKER_SERVER_BIN` to use a specific executable.
 
 Override host/port with `MARKER_HOST` / `MARKER_PORT` if needed.
 
@@ -65,5 +67,5 @@ LIGHTRAG_PARSER=pdf:marker-iteC,*:native-iteC,*:legacy-C
 ## Testing
 
 ```bash
-/home/b08x/.local/share/uv/tools/lightrag-hku/bin/python -m pytest -v tests/
+python -m pytest -v tests/
 ```
