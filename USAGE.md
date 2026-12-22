@@ -8,26 +8,28 @@
 
 ### Step 1: Start `marker_server`
 
-> **Prerequisite:** `marker_server` requires `fastapi`, `uvicorn`, and `python-multipart` in its Python environment; otherwise it silently falls back to the interactive viewer (`BaseHTTP`) which returns `404 not found` on `/marker/upload`. Install them if missing:
+> **Prerequisite:** `marker_server` requires `fastapi`, `uvicorn`, and `python-multipart` in its Python environment; otherwise it silently falls back to the interactive viewer (`BaseHTTP`) which returns `404 not found` on `/marker/upload`. Activate Marker’s Python environment before installing missing dependencies:
 > ```bash
-> uv pip install --python /home/b08x/.local/share/uv/tools/marker-pdf/bin/python fastapi uvicorn python-multipart
+> uv pip install fastapi uvicorn python-multipart
 > ```
 
-Launch `marker_server` on port `8001` (avoiding MinerU on `8000` and Docling on `5001`):
+From the repository root, launch `marker_server` on port `8001` (avoiding MinerU on `8000` and Docling on `5001`):
 
 ```bash
-/home/b08x/LLMOS/lightrag-marker-parser/scripts/run-marker-server.sh
+./scripts/run-marker-server.sh
 ```
+
+The launcher finds `marker_server` on `PATH`. Set `MARKER_SERVER_BIN` to use a specific executable.
 
 To bind a different host or port:
 
 ```bash
-MARKER_HOST=0.0.0.0 MARKER_PORT=8002 /home/b08x/LLMOS/lightrag-marker-parser/scripts/run-marker-server.sh
+MARKER_HOST=0.0.0.0 MARKER_PORT=8002 ./scripts/run-marker-server.sh
 ```
 
 ### Step 2: Configure `.env`
 
-In `/home/b08x/LLMOS/.env`:
+Edit `.env` in the directory where you run LightRAG.
 
 ```env
 # Route PDFs to Marker with VLM image analysis (i), table/equation markers (te),
@@ -50,7 +52,7 @@ MAX_PARALLEL_PARSE_MARKER=2
 
 ### Step 3: Start LightRAG
 
-Start `lightrag-server` normally from `/home/b08x/LLMOS`:
+Start `lightrag-server` normally from the directory containing `.env`:
 
 ```bash
 lightrag-server
@@ -143,12 +145,14 @@ When invoking LightRAG's parser with encoded engine parameters (e.g. `marker[for
 
 ## 6. Verification & Troubleshooting
 
+Activate LightRAG’s Python environment and return to the plugin repository root.
+
 - **Run unit tests**:
   ```bash
-  /home/b08x/.local/share/uv/tools/lightrag-hku/bin/python -m pytest -v /home/b08x/LLMOS/lightrag-marker-parser/tests/
+  python -m pytest -v ./tests/
   ```
 - **Check plugin discovery**:
   ```bash
-  /home/b08x/.local/share/uv/tools/lightrag-hku/bin/python -c "from lightrag.parser.plugins import load_third_party_parsers; print(load_third_party_parsers())"
+  python -c "from lightrag.parser.plugins import load_third_party_parsers; print(load_third_party_parsers())"
   ```
 - **Check `marker_server` health**: Open `http://127.0.0.1:8001/docs` or `http://127.0.0.1:8001/info` while `run-marker-server.sh` is running.

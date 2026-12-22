@@ -3,10 +3,10 @@ set -euo pipefail
 
 HOST="${MARKER_HOST:-127.0.0.1}"
 PORT="${MARKER_PORT:-8001}"
-MARKER_SERVER_BIN="${MARKER_SERVER_BIN:-/home/b08x/.local/bin/marker_server}"
+server="${MARKER_SERVER_BIN:-marker_server}"
 
-if [[ ! -x "$MARKER_SERVER_BIN" ]]; then
-  echo "error: marker_server binary not found or not executable at $MARKER_SERVER_BIN" >&2
+if ! MARKER_SERVER_BIN="$(type -P -- "$server")" || [[ ! -f "$MARKER_SERVER_BIN" || ! -x "$MARKER_SERVER_BIN" ]]; then
+  echo "error: cannot execute '$server'. Check PATH or set MARKER_SERVER_BIN to the executable." >&2
   exit 1
 fi
 
