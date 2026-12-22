@@ -1,3 +1,5 @@
+LICENSE
+README.md
 pyproject.toml
 src/lightrag_marker_parser/__init__.py
 src/lightrag_marker_parser/client.py
