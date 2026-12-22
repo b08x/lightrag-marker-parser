@@ -1,0 +1,2 @@
+[lightrag.parsers]
+marker = lightrag_marker_parser.register:register

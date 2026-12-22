@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lightrag-marker-parser"
+version = "0.1.0"
+description = "Marker HTTP parser plugin for LightRAG (local marker_server and Datalab cloud API)"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.entry-points."lightrag.parsers"]
+marker = "lightrag_marker_parser.register:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
