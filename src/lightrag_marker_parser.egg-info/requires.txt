@@ -1,4 +1,5 @@
 httpx>=0.27
+lightrag-hku
 
 [dev]
 pytest>=8.0

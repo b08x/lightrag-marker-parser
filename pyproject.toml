@@ -1,14 +1,16 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "lightrag-marker-parser"
 version = "0.1.0"
+license = "MIT"
 description = "Marker HTTP parser plugin for LightRAG (local marker_server and Datalab cloud API)"
 requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.27",
+    "lightrag-hku",
 ]
 
 [project.optional-dependencies]
